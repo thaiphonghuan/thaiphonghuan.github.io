@@ -3,219 +3,373 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Huan Thai Phong | AI Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Font chữ chuyên nghiệp -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <title>Thai Phong Huan | AI Researcher Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --text-color: #222;
+            --light-text: #555;
+            --border-color: #eee;
+            --bg-soft: #fcfcfc;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 25px;
+        }
+
+        /* --- Header --- */
+        header {
+            display: flex;
+            gap: 50px;
+            margin-bottom: 60px;
+            align-items: flex-start;
+        }
+
+        .avatar {
+            width: 250px;
+            flex-shrink: 0;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            display: block;
+        }
+
+        .bio h1 {
+            font-size: 2.8rem;
+            margin: 0 0 15px 0;
+            letter-spacing: -1px;
+            font-weight: 800;
+        }
+
+        .bio p {
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+            text-align: justify;
+            color: #444;
+        }
+
+        .links {
+            display: flex;
+            gap: 20px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .links a:hover { opacity: 0.7; }
+
+        /* --- Section Styling --- */
+        section {
+            margin-bottom: 60px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            margin: 0;
+            color: var(--text-color);
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary-color);
+        }
+
+        .view-more {
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            border: 1.5px solid var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            transition: all 0.2s;
+        }
+
+        .view-more:hover {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        /* --- Publications --- */
+        .pub-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .pub-card {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            background: var(--bg-soft);
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .pub-card:hover {
+            border-color: var(--border-color);
+            background: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            transform: translateY(-2px);
+        }
+
+        .pub-icon { font-size: 1.4rem; color: var(--primary-color); margin-top: 4px; }
+
+        .pub-content { flex: 1; }
+
+        .pub-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 5px;
+            color: #111;
+        }
+
+        .pub-authors {
+            font-size: 0.95rem;
+            color: var(--light-text);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .me { 
+            color: var(--text-color); 
+            font-weight: 700; 
+            border-bottom: 1.5px solid var(--primary-color);
+        }
+
+        .pub-meta {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .pub-venue {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+
+        .pub-link-btn {
+            color: #555;
+            text-decoration: none;
+            font-size: 0.8rem;
+            padding: 2px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .pub-link-btn:hover {
+            background: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+        }
+
+        /* --- Projects & Awards --- */
+        .project-item {
+            padding: 20px;
+            border-left: 4px solid var(--primary-color);
+            background: #f9f9f9;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .awards-list { list-style: none; padding: 0; }
+        .awards-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f5f5f5;
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+        .awards-list li::before { content: "•"; color: var(--primary-color); font-weight: bold; margin-right: 15px; }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; text-align: center; }
+            .avatar { margin: 0 auto; }
+            .links { justify-content: center; }
+            .section-header { flex-direction: column; gap: 15px; align-items: flex-start; }
+        }
+    </style>
 </head>
 <body>
 
-    <!-- SIDEBAR DỌC CHUYÊN NGHIỆP -->
-    <aside class="sidebar">
-        <div class="sidebar-header">
-            <div class="avatar-wrapper">
-                <img src="Avatar.jpg" alt="Profile Picture">
+    <!-- Header Section -->
+    <header>
+        <div class="avatar">
+            <img src="avatar-new.jpg" alt="Thai Phong Huan">
+        </div>
+        <div class="bio">
+            <h1>Thai Phong Huan</h1>
+            <p>
+                Final-year Artificial Intelligence student with 2+ years of research experience in Natural Language Processing, Large Language Models, and Information Retrieval, and nearly 1 year of industry and freelance experience. Contributed to AI projects from research to deployment, authored international publications, led student research teams, mentored scientific research, and taught Deep Learning. Strong technical writing, presentation, and communication skills.
+            </p>
+            <div class="links">
+                <a href="mailto:huantpce180685@fpt.edu.vn">Email</a>
+                <a href="https://github.com/thaiphonghuan">GitHub</a>
+                <a href="https://scholar.google.com.vn/citations?user=bBpALCUAAAAJ&hl=vi&authuser=5">Google Scholar</a>
+                <a href="#">LinkedIn</a>
             </div>
-            <h3>Huan Thai Phong</h3>
-            <p class="university">FPT University</p>
+        </div>
+    </header>
+
+    <!-- Education -->
+    <section id="education">
+        <div class="section-header"><h2>Education</h2></div>
+        <div style="display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 5px;">
+            <span>FPT University</span>
+            <span>2022 – Present</span>
+        </div>
+        <div style="color: var(--primary-color); font-weight: 600; margin-bottom: 12px;">
+            Bachelor of Artificial Intelligence
+        </div>
+        <ul style="color: var(--light-text); font-size: 0.95rem; padding-left: 20px;">
+            <li>Excellent Student Recognition: Spring 2025, Summer 2025.</li>
+            <li>Consistent Academic Excellence throughout 2023-2026.</li>
+            <li>Excellent Student in Research Activities.</li>
+        </ul>
+    </section>
+
+    <!-- Publications Section -->
+    <section id="publications">
+        <div class="section-header">
+            <h2>Publications</h2>
+            <a href="https://scholar.google.com.vn/citations?user=bBpALCUAAAAJ&hl=vi&authuser=5" class="view-more">View more on Google Scholar</a>
         </div>
         
-        <nav class="sidebar-nav">
-            <button class="nav-btn active" onclick="showSection('about-me', 'About Me')">
-                <span class="icon">👤</span> About Me
-            </button>
-            <button class="nav-btn" onclick="showSection('awards', 'Awards & Achievements')">
-                <span class="icon">🏆</span> Awards
-            </button>
-            <button class="nav-btn" onclick="showSection('publications', 'Publications')">
-                <span class="icon">🔬</span> Publications
-            </button>
-            <button class="nav-btn" onclick="showSection('project', 'Project')">
-                <span class="icon">🚀</span> Projects
-            </button>
-        </nav>
-    </aside>
-
-    <!-- NỘI DUNG CHÍNH -->
-    <main class="main-content">
-        
-        <!-- BANNER HIỆU ỨNG BLUR & TIÊU ĐỀ ĐỘNG -->
-        <header class="hero-banner">
-            <div class="banner-bg"></div>
-            <div class="banner-overlay">
-                <h1 id="dynamic-title">About Me</h1>
+        <div class="pub-container">
+            <!-- Pub 1 -->
+            <div class="pub-card">
+                <div class="pub-icon">📄</div>
+                <div class="pub-content">
+                    <span class="pub-title">FreeRanker: A Latent Planning Framework for Zero-Shot Re-ranking</span>
+                    <span class="pub-authors"><span class="me">Huan Phong Thai</span>, Lenh Phan Cong Pham, Thu Anh Ngoc Le & Nhu Thi Huynh Le</span>
+                    <div class="pub-meta">
+                        <span class="pub-venue">ICCIES 2026</span>
+                        <a href="https://link.springer.com/chapter/10.1007/978-3-032-21625-0_15" class="pub-link-btn">Paper</a>
+                    </div>
+                </div>
             </div>
-        </header>
 
-        <div class="content-wrapper">
-            
-            <!-- SECTION: ABOUT ME -->
-            <section id="about-me" class="tab-content active">
-                <div class="intro-box">
-                    <span class="welcome-tag">Welcome to my Portfolio</span>
-                    <h2>Hello, I'm Huan Thai Phong</h2>
-                    <p class="tagline">3rd-year AI Student & Researcher</p>
-                    <hr class="divider">
-                    
-                    <p class="bio">
-                        As a passionate AI Researcher and Engineer, I am dedicated to building intelligent systems that solve real-world problems. My interests lie in Natural Language Processing and Real-life AI Applications.
-                    </p>
-
-                    <div class="about-social">
-                        <a href="https://github.com/thaiphonghuan" target="_blank" class="social-card github">
-                            <span class="s-icon">💻</span> GitHub
-                        </a>
-                        <a href="https://scholar.google.com/citations?user=BejgevgAAAAJ&hl=en" target="_blank" class="social-card scholar">
-                            <span class="s-icon">🎓</span> Scholar
-                        </a>
-                        <a href="mailto:huantpce180685@fpt.edu.vn" class="social-card email">
-                            <span class="s-icon">✉️</span> Email
-                        </a>
-                    </div>
-
-                    <div class="contact-grid">
-                        <div class="c-item">
-                            <span class="c-label">Email</span>
-                            <span class="c-value">huantpce180685@fpt.edu.vn</span>
-                        </div>
-                        <div class="c-item">
-                            <span class="c-label">Location</span>
-                            <span class="c-value">Can Tho, Vietnam</span>
-                        </div>
+            <!-- Pub 2 -->
+            <div class="pub-card">
+                <div class="pub-icon">📄</div>
+                <div class="pub-content">
+                    <span class="pub-title">GPMHA: Gaussian projected quantum multi-head attention for sentiment analysis</span>
+                    <span class="pub-authors">Lenh Phan Cong Pham, <span class="me">Huan Phong Thai</span>, Phuong Thao Dang Nguyen, Luan Trong Nguyen, Anh The Le</span>
+                    <div class="pub-meta">
+                        <span class="pub-venue">ICIT 2025</span>
+                        <a href="https://link.springer.com/book/10.1007/978-3-032-13254-3#page=194" class="pub-link-btn">Paper</a>
                     </div>
                 </div>
-            </section>
+            </div>
 
-            <!-- SECTION: AWARDS -->
-            <section id="awards" class="tab-content">
-                <h2 class="section-title">Awards & Achievements</h2>
-                <div class="timeline">
-                    <div class="t-item"><div class="t-year">2025</div><div class="t-content">Consolation Prize - FPT Edu Research Festival 2025</div></div>
-                    <div class="t-item"><div class="t-year">2024</div><div class="t-content">Consolation Prize - FPT Edu Research Festival 2024</div></div>
-                    <div class="t-item"><div class="t-year">2024</div><div class="t-content">Certificate of Participation - Student Scientific Research Prize 2024</div></div>
-                    <div class="t-item"><div class="t-year">2023</div><div class="t-content">Top 1 - Autonomous Car FPT, Can Tho 2023</div></div>
-                    <div class="t-item"><div class="t-year">2023</div><div class="t-content">Top 3 - Business Challenge FPT, Can Tho 2023</div></div>
-                    <div class="t-item"><div class="t-year">2023</div><div class="t-content">Top 8 - FPT Digital Race 2023</div></div>
-                    <div class="t-item"><div class="t-year">2023</div><div class="t-content">Top 10 - Tra Vinh University Startup Competition 2023</div></div>
-                </div>
-            </section>
-
-            <!-- SECTION: PUBLICATIONS -->
-            <section id="publications" class="tab-content">
-                <h2 class="section-title">Featured Research</h2>
-                
-                <div class="pub-featured-card">
-                    <div class="pub-info">
-                        <span class="pub-tag">ICTA 2024</span>
-                        <h3>A Hybrid Dialogue System for Student Mental Health Assessment and Support</h3>
-                        <p>We develop a Vietnamese dialogue system that automates mental healthcare services for students facing significant stress.</p>
-                        <a href="https://link.springer.com/chapter/10.1007/978-3-031-80943-9_86" target="_blank" class="pub-link">View more →</a>
-                    </div>
-                    <div class="pub-gallery">
-                        <img src="pp1_1.png" alt="Graph 1">
-                        <img src="pp1-2.png" alt="Graph 2">
+            <!-- Pub 3 -->
+            <div class="pub-card">
+                <div class="pub-icon">📄</div>
+                <div class="pub-content">
+                    <span class="pub-title">A Hybrid Dialogue System for Student Mental Health Assessment and Support</span>
+                    <span class="pub-authors">P. P. C. Lenh, <span class="me">T. P. Huan</span>, N. D. T. Phuong, N. T. Luan & L. T. Anh</span>
+                    <div class="pub-meta">
+                        <span class="pub-venue">ICTA 2024</span>
+                        <a href="https://link.springer.com/chapter/10.1007/978-3-031-80943-9_86" class="pub-link-btn">Paper</a>
                     </div>
                 </div>
+            </div>
 
-                <div class="pub-featured-card">
-                    <div class="pub-info">
-                        <span class="pub-tag">ICTA 2024</span>
-                        <h3>Vietnamese Traffic Sign Detection for Advanced Driving Assistant: Comparison Between YOLOv8 and Faster RCNN</h3>
-                        <p>Evaluating state-of-the-art detection models on Vietnamese road conditions to improve autonomous vehicle systems.</p>
-                        <a href="https://doi.org/10.1007/978-3-031-80943-9_66" target="_blank" class="pub-link">View more →</a>
-                    </div>
-                    <div class="pub-gallery">
-                        <img src="pp2_1.png" alt="Detection 1">
-                        <img src="pp2_2.png" alt="Detection 2">
+            <!-- Pub 4 -->
+            <div class="pub-card">
+                <div class="pub-icon">📓</div>
+                <div class="pub-content">
+                    <span class="pub-title">Emotion recognition in speech using CNN-LSTM networks with data augmentation and optimization techniques</span>
+                    <span class="pub-authors">Tran Huu Nhan, Le Ngoc Anh Thu, Le Thi Huynh Nhu, <span class="me">Thai Phong Huan</span>, Pham Phan Cong Lenh</span>
+                    <div class="pub-meta">
+                        <span class="pub-venue">JSDE Journal</span>
+                        <a href="https://jsde.nctu.edu.vn/jsde/article/view/935" class="pub-link-btn">Full Text</a>
                     </div>
                 </div>
+            </div>
 
-                <h2 class="section-title mt-50">Other Publications</h2>
-                <div class="pub-list-simple">
-                    <div class="pub-simple-item">
-                        <div class="pub-text-content">
-                            <span class="type-tag journal">Journal</span>
-                            <h4>ENHANCING FEW-SHOT LEARNING PERFORMANCE WITH BOOSTING ON TRANSFORMERS: EXPERIMENTS ON SENTIMENT ANALYSIS TASKS</h4>
-                        </div>
-                        <a href="https://www.bibliomed.org/?mno=234386" target="_blank" class="simple-link">View more</a>
-                    </div>
-                    <div class="pub-simple-item">
-                        <div class="pub-text-content">
-                            <span class="type-tag conference">ICEIR 2025</span>
-                            <h4>EMOTION RECOGNITION IN SPEECH USING CNN-LSTM NETWORKS WITH DATA AUGMENTATION AND OPTIMIZATION TECHNIQUES</h4>
-                        </div>
-                        <a href="https://iceir.nctu.edu.vn/" target="_blank" class="simple-link">View more</a>
-                    </div>
-                    <div class="pub-simple-item">
-                        <div class="pub-text-content">
-                            <span class="type-tag conference">ICEIR 2025</span>
-                            <h4>ROBUST LUNG NODULE CLASSIFICATION ON IMBALANCED CT DATASETS VIA TRANSFER LEARNING AND DATA AUGMENTATION</h4>
-                        </div>
-                        <a href="https://iceir.nctu.edu.vn/" target="_blank" class="simple-link">View more</a>
-                    </div>
-                    <div class="pub-simple-item">
-                        <div class="pub-text-content">
-                            <span class="type-tag conference">ICETM 2024</span>
-                            <h4>The Rapid Development of AI and Its Impact on Technologically Lagging Students</h4>
-                        </div>
-                        <a href="https://doi.org/10.1145/3711403.3711446" target="_blank" class="simple-link">View more</a>
+            <!-- Pub 5 -->
+            <div class="pub-card">
+                <div class="pub-icon">📄</div>
+                <div class="pub-content">
+                    <span class="pub-title">Vietnamese Traffic Sign Detection for Advanced Driving Assistant: Comparison Between YOLOv8 and Faster RCNN</span>
+                    <span class="pub-authors"><span class="me">T. P. Huan</span> & P. P. C. Lenh</span>
+                    <div class="pub-meta">
+                        <span class="pub-venue">ICTA 2024</span>
+                        <a href="https://link.springer.com/chapter/10.1007/978-3-031-80943-9_66" class="pub-link-btn">Paper</a>
                     </div>
                 </div>
-            </section>
-
-            <!-- SECTION: PROJECT -->
-            <section id="project" class="tab-content">
-                <h2 class="section-title">Featured Projects</h2>
-
-                <!-- Project 1: Traffic Flow -->
-                <div class="project-detailed-card">
-                    <div class="project-visual">
-                        <video src="Video.mp4" autoplay muted loop class="p-video"></video>
-                    </div>
-                    <div class="project-text">
-                        <h3>Traffic Flow Realtime</h3>
-                        <p class="p-type"><strong>Type:</strong> Multi-object tracking and Real-time video streaming</p>
-                        <div class="tech-stack">
-                            <span>Yolov8</span><span>Flask</span><span>OpenCV</span><span>COCO Dataset</span><span>SVM</span><span>Pandas</span><span>Numpy</span><span>GeoJSON</span>
-                        </div>
-                        <div class="achievement-box">
-                            <strong>Achievement:</strong> Multiple real-time objects with video streaming, and then make traffic flow predictions for that route.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 2: Speech Translator -->
-                <div class="project-detailed-card">
-                    <div class="project-visual">
-                        <img src="project_3.jpg" alt="Speech Translator" class="p-img">
-                    </div>
-                    <div class="project-text">
-                        <h3>Vietnamese Speech to English Translator</h3>
-                        <p class="p-type"><strong>Type:</strong> Machine Translation, Speech to Text, NER</p>
-                        <div class="tech-stack">
-                            <span>wav2vec2</span><span>NLLB-200</span><span>NER-base-bert</span><span>Real-time</span><span>ASR</span>
-                        </div>
-                        <div class="achievement-box">
-                            <strong>Achievement:</strong> Real-time processing, achieving superior ASR results on two datasets VIVOS (WER 0.0997) and FOSD (WER 0.32).
-                        </div>
-                    </div>
-                </div>
-            </section>
-
+            </div>
         </div>
-    </main>
+    </section>
 
-    <script>
-        function showSection(id, title) {
-            const tabs = document.querySelectorAll('.tab-content');
-            tabs.forEach(tab => tab.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-            document.getElementById('dynamic-title').innerText = title;
-            const buttons = document.querySelectorAll('.nav-btn');
-            buttons.forEach(btn => btn.classList.remove('active'));
-            event.currentTarget.classList.add('active');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    </script>
+    <!-- Selected Projects -->
+    <section id="projects">
+        <div class="section-header"><h2>Selected Projects</h2></div>
+        <div class="project-item">
+            <span style="font-weight: 700; font-size: 1.1rem; display: block; margin-bottom: 5px;">Vietnamese Speech to English Translator | Multi-modal AI</span>
+            <p style="font-size: 0.95rem; color: #555; margin: 0;">Built an end-to-end pipeline utilizing <strong>wav2vec2, NLLB-200, and NER-base-bert</strong>. Achieved real-time processing with superior ASR results: <strong>WER 0.0997</strong> on VIVOS and <strong>WER 0.32</strong> on FOSD datasets.</p>
+        </div>
+
+        <div class="project-item">
+            <span style="font-weight: 700; font-size: 1.1rem; display: block; margin-bottom: 5px;">Segmentation & Explainable Classification for TB Diagnosis | Medical AI</span>
+            <p style="font-size: 0.95rem; color: #555; margin: 0;">Developed a two-stage chest X-ray pipeline, achieving <strong>0.950 mIoU</strong> and <strong>98.1% segmentation accuracy</strong>, alongside 81.13% accuracy and 0.878 ROC-AUC in classification.</p>
+        </div>
+    </section>
+
+    <!-- Honors & Awards -->
+    <section id="awards">
+        <div class="section-header"><h2>Honors & Awards</h2></div>
+        <ul class="awards-list">
+            <li><strong>Top 1</strong> – Autonomous Car Competition, FPT University Can Tho (2023)</li>
+            <li><strong>Top 3</strong> – Business Challenge, FPT University Can Tho (2023)</li>
+            <li><strong>Top 7</strong> – TechSpire: Skilio SEA TechSkills Challenge (2025)</li>
+            <li><strong>Top 8</strong> – FPT Digital Race (2023)</li>
+            <li><strong>Top 10</strong> – Tra Vinh University Startup Competition (2023)</li>
+            <li><strong>Consolation Prize</strong> – FPT Edu Research Festival (2024 & 2025)</li>
+            <li><strong>Euréka Award</strong> – Vietnamese Student Scientific Research Prize (2024)</li>
+        </ul>
+    </section>
+
+    <footer style="text-align: center; margin-top: 80px; color: #999; font-size: 0.85rem; padding-bottom: 50px;">
+        &copy; 2024 Thai Phong Huan. Handcrafted for Academic Excellence.
+    </footer>
+
 </body>
 </html>
